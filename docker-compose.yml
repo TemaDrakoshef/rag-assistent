@@ -10,5 +10,27 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    entrypoint: [ "/bin/sh", "-c", "ollama serve & sleep 3; ollama pull ${LLM_MODEL:-qwen2.5:3b-instruct}; wait" ]
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    healthcheck:
+      test: [ "CMD-SHELL", "ollama show ${LLM_MODEL:-qwen2.5:3b-instruct} >/dev/null 2>&1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 120
+      start_period: 20s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]
+
 volumes:
   pgdata:
+  ollama:

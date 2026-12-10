@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-m3"
     embedding_dimensions: int = 1024
     database_url: str
-    max_distance: float = 0.4
+    max_distance: float = 0.5
 
     hf_token: str
     hf_hub_offline: bool = False

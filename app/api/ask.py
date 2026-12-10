@@ -18,4 +18,7 @@ async def ask(
     llm: Annotated[BaseChatModel, Depends(get_llm)],
     db: Annotated[Session, Depends(get_db)],
 ):
-    return ChatResponse(answer=answer(db=db, question=payload.question, llm=llm))
+    return ChatResponse(
+        answer=answer(db=db, question=payload.question, llm=llm),
+        question=payload.question,
+    )

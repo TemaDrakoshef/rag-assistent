@@ -9,6 +9,9 @@ from app.services.knowledge import get_context
 def answer(db: Session, question: str, llm: BaseChatModel) -> str:
     context = get_context(db, question)
 
+    if not context:
+        return "Извините, я не смог найти ответ на ваш вопрос."
+
     prompt = ChatPromptTemplate.from_messages([
         ("system", SYSTEM_PROMPT),
         ("human", "Контекст: {context}. Вопрос: {question}"),

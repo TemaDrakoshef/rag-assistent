@@ -6,4 +6,5 @@ class ChatRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    question: str
     answer: str

@@ -10,6 +10,7 @@ dependencies = [
     "fastapi[standard]>=0.166.0",
     "langchain>=1.4.7",
     "langchain-ollama>=1.2.0",
+    "langchain-text-splitters>=1.2.0",
     "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.4",

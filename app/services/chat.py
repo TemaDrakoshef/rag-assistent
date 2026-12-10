@@ -1,12 +1,12 @@
+from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_ollama import ChatOllama
 from sqlalchemy.orm import Session
 
 from app.ai.prompts import SYSTEM_PROMPT
 from app.services.knowledge import get_context
 
 
-def answer(db: Session, question: str, llm: ChatOllama) -> str:
+def answer(db: Session, question: str, llm: BaseChatModel) -> str:
     context = get_context(db, question)
 
     prompt = ChatPromptTemplate.from_messages([

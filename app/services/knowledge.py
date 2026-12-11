@@ -9,7 +9,7 @@ def search(db: Session, question: str, top_k: int = 3):
     return search_chunks(db, vector, top_k)
 
 
-def get_context(db: Session, question: str):
-    chunks = search(db, question)
+def get_context(db: Session, question: str, top_k: int = 3):
+    chunks = search(db, question, top_k=top_k)
     print(chunks)
     return [{"id": id, "content": content} for id, content, _ in chunks]

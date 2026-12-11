@@ -6,8 +6,8 @@ from sqlalchemy.orm import Session
 
 from app.ai.llm import get_llm
 from app.models.session import get_db
-from app.schemas.ask import ChatRequest, ChatResponse
-from app.services.chat import answer
+from app.schemas.ask import AgentChatRequest, ChatRequest
+from app.services.chat import answer, answer_agent
 
 ask_router = APIRouter(prefix="/ai", tags=["AI"])
 
@@ -18,7 +18,21 @@ async def ask(
     llm: Annotated[BaseChatModel, Depends(get_llm)],
     db: Annotated[Session, Depends(get_db)],
 ):
-    return ChatResponse(
-        answer=answer(db=db, question=payload.question, llm=llm),
+    response = answer(db=db, question=payload.question, llm=llm)
+
+    if response.needs_human_support:
+        print("Нужна помощь")
+
+    return response
+
+
+@ask_router.post("/agent/ask")
+async def ask_agent(
+    payload: AgentChatRequest,
+    llm: Annotated[BaseChatModel, Depends(get_llm)],
+):
+    return answer_agent(
         question=payload.question,
+        thread_id=payload.thread_id,
+        llm=llm,
     )

@@ -14,5 +14,5 @@ def get_llm() -> BaseChatModel:
         base_url=settings.chat_base_url,
         timeout=20,
         max_retries=0,
-        temperature=1,  # возможно будут галюцинации на 1
+        temperature=0,
     )
